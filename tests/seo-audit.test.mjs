@@ -50,13 +50,20 @@ test('Visible service content explains distinct needs and provides direct contac
   const sections=[];
   for(const route of routes){
     const page=await readFile(new URL(`../dist/${route}/index.html`,import.meta.url),'utf8');
-    const section=page.match(/<section class="section service-info">([\s\S]*?)<\/section>/)?.[1];
+    const section=page.match(/<section class="section service-info">([\s\S]*)<\/main>/)?.[1];
     assert.ok(section);
     assert.ok((section.match(/<h3>/g)||[]).length >= 2);
     assert.ok(section.includes('href="/iletisim/"'));
     sections.push(section.replace(/<div class="related">[\s\S]*/,''));
   }
   assert.equal(new Set(sections).size,4);
+});
+test('Guest-count links preserve the selected amount without creating an order',async()=>{
+  const guide=await readFile(new URL('../dist/lokma-siparisi-rehberi/index.html',import.meta.url),'utf8');
+  const messages=[...guide.matchAll(/href="(https:\/\/wa\.me\/[^" ]+)"/g)].map(([,href])=>new URL(href.replaceAll('&amp;','&')).searchParams.get('text'));
+  for(const count of [500,1000]) assert.ok(messages.some(text=>text.includes(`Yaklaşık kişi sayısı: ${count}\n`)));
+  assert.match(guide,/Bu seçim bir paket veya rezervasyon oluşturmaz/);
+  assert.doesNotMatch(guide,/<form\b|<input\b|<textarea\b/);
 });
 test('Sitemap image discovery uses real emitted files and excludes non-image assets',async()=>{
   const images=[...xml.matchAll(/<image:loc>([^<]+)<\/image:loc>/g)].map(m=>m[1]);

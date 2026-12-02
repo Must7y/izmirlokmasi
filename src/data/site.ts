@@ -1,6 +1,6 @@
-export function whatsappForService(serviceName?: string) {
+export function whatsappForService(serviceName?: string, guestCount?: 500 | 1000) {
   const subject = serviceName ? `${serviceName} için` : 'lokma hizmeti için';
-  const message = `Merhaba Hanifi Usta, ${subject} bilgi ve teklif almak istiyorum.\nTarih:\nKonum (il/ilçe):\nYaklaşık kişi sayısı:\nİkrama başlama saati:`;
+  const message = `Merhaba Hanifi Usta, ${subject} bilgi ve teklif almak istiyorum.\nTarih:\nKonum (il/ilçe):\nYaklaşık kişi sayısı:${guestCount ? ' ' + guestCount : ''}\nİkrama başlama saati:`;
   return `https://wa.me/905306902501?text=${encodeURIComponent(message)}`;
 }
 export const whatsapp=whatsappForService();
@@ -15,7 +15,7 @@ export const services=[
 export const serviceDetails = {
   'izmir-lokmasi': {
     title: 'İstanbul’da İzmir Lokması Siparişi',
-    heading: 'İzmir lokması dökümü',
+    heading: 'İstanbul’da İzmir lokması dökümü',
     description: 'İstanbul’da İzmir lokması siparişi ve yerinde halka lokma dökümü için Hanifi Usta ile görüşün. Tarih, konum ve kişi sayısını paylaşarak teklif alın.',
     orderTitle: 'İstanbul’da İzmir lokması siparişi',
     orderText: 'İzmir lokması, tatlının halka biçimini anlatır. İstanbul’da halka lokma siparişi vermek için organizasyon tarihini, adresini ve yaklaşık kişi sayısını paylaşın. Hayır veya mevlit için lokma döktürmek istediğinizde ikram saatini de belirtin. Konuma göre hazırlık alanını ve hizmet uygunluğunu birlikte değerlendirelim.',
@@ -68,6 +68,50 @@ export const serviceDetails = {
       ['Mevlit için ne zaman iletişime geçmeliyim?', 'Tarih ve konum belli olduğunda müsaitliği sorabilirsiniz. Siparişin kesinleşmesini ve servis ayrıntılarını doğrudan Hanifi Usta ile görüşün.'],
       ['Programın saati henüz kesin değilse ne yazmalıyım?', 'Planladığınız tarihi, konumu, kişi sayısını ve tahmini bitiş saatini paylaşın. Kesinleşmeyen saat bilgisini de mesajınızda belirtin.'],
       ['Mevlit lokması döktürme fiyatını nasıl öğrenebilirim?', 'Misafir sayısı, tarih, adres ve lokma türünü ileterek güncel teklif isteyin. Program bitiş saatini de paylaşmanız servis planını görüşmemize yardımcı olur.'],
+    ],
+  },
+};
+
+// Hazırlık önerileri hizmet vaadi veya kesin paket kapsamı değildir.
+export const servicePreparation = {
+  'izmir-lokmasi': {
+    label: 'HALKA LOKMA',
+    title: 'Halka lokmayı seçtiyseniz',
+    introduction: 'İzmir lokması ürünün adıdır; ikramın İzmir’de yapılacağı anlamına gelmez. İstanbul’daki organizasyonunuz için halka biçimini seçip hazırlık yerini ve servis saatini birlikte planlayabilirsiniz.',
+    notes: [
+      ['Lokmanın biçimi', 'Halka İzmir lokması mı, küçük yuvarlak saray lokması mı istediğinizi belirtin. Hayır veya mevlit olması bu tercihi kendiliğinden belirlemez.'],
+      ['Yerinde döküm alanı', 'Adrese araçla erişimi, hazırlığa ayrılabilecek alanı ve servis noktasını tarif edin. Alanın uygunluğu görüşmede netleşsin.'],
+      ['İkram miktarı', 'Kişi sayısıyla birlikte porsiyonu ve toplam ikram miktarını sorun. Aynı kişi sayısıyla verilen tekliflerin kapsamı farklı olabilir.'],
+    ],
+  },
+  'saray-lokmasi': {
+    label: 'YUVARLAK LOKMA',
+    title: 'Yuvarlak lokma ikramının ayrıntıları',
+    introduction: 'Saray lokmasını halka lokmadan ayıran biçimidir. Hayır veya mevlit programında yuvarlak lokma istediğinizi açıkça belirtmeniz, teklifin doğru ürün üzerinden hazırlanmasını sağlar.',
+    notes: [
+      ['Ürün tercihi', 'Teklif isterken saray lokması ya da yuvarlak lokma yazın. Halka lokma görseli üzerinden sipariş verdiyseniz ürün tercihini ayrıca teyit edin.'],
+      ['Porsiyon ve sunum', 'Kişi başına ikram miktarını ve servis malzemelerinin kapsamını konuşun. Yuvarlak lokmanın adet sayısını halka lokmayla aynı varsaymayın.'],
+      ['Programla uyum', 'Misafirlerin aynı anda mı, farklı saatlerde mi geleceğini belirtin. Hazırlık ve servis zamanını bu bilgiyle birlikte görüşün.'],
+    ],
+  },
+  'hayir-lokmasi': {
+    label: 'HAYIR İKRAMI',
+    title: 'Lokma dağıtımından önce yer ve akışı düşünün',
+    introduction: 'Davetli bir gruba ikram ile gelip geçenlere lokma dağıtımı farklı hazırlık ister. Hayır lokmasının yapılacağı yeri, tahmini katılımı ve dağıtıma başlama saatini birlikte konuşalım.',
+    notes: [
+      ['Dağıtım noktası', 'Adresin yanında ikramın yapılacağı noktayı da belirtin: bina önü, site içi veya başka bir organizasyon alanı. Kullanım koşullarını mekân yetkilisiyle önceden görüşün.'],
+      ['Katılım tahmini', 'Davetli sayısı belli değilse tahmini miktarı paylaşın. İkram miktarını ve dağıtımın hangi kapsamda yapılacağını teklif aşamasında netleştirin.'],
+      ['Erişim ve akış', 'Hazırlık noktasıyla dağıtım sırasının giriş çıkışları kapatmamasını planlayın. Yer veya hava koşulları değişirse alternatif düzeni önceden konuşun.'],
+    ],
+  },
+  'mevlit-lokmasi': {
+    label: 'MEVLİT SONRASI',
+    title: 'İkram saatini programınıza göre planlayın',
+    introduction: 'Mevlit lokmasında misafir sayısının yanında programın akışı da önemlidir. Hazırlığa geliş saati ile ikrama başlama saatini ayrı ayrı görüşmek son dakika belirsizliğini azaltır.',
+    notes: [
+      ['Tahmini bitiş saati', 'Programın beklenen bitişini ve saatin kesin olup olmadığını belirtin. Değişiklik olursa kiminle iletişim kurulacağını önceden netleştirin.'],
+      ['İkramın yapılacağı yer', 'Mevlidin yapıldığı alanla lokmanın hazırlanacağı yer farklı olabilir. Adresi, servis noktasını ve araç erişimini birlikte tarif edin.'],
+      ['Misafirlerin gelişi', 'Misafirler toplu çıkacaksa bunu; ikram farklı saatlerde sürecekse tahmini akışı söyleyin. Lokma türünü ve servis kapsamını aynı görüşmede teyit edin.'],
     ],
   },
 };
