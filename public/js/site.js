@@ -21,18 +21,20 @@ const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const renderProgress = () => {
   scheduled = false;
   const range = document.documentElement.scrollHeight - window.innerHeight;
-  const amount = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+  const target = range > 0 ? Math.max(0, Math.min(1, window.scrollY / range)) : 0;
+  const amount = motion.matches || Math.abs(target-lastAmount)<.001 ? target : lastAmount+(target-lastAmount)*.2;
   progress.setAttribute('y', '0');
   progress.setAttribute('height', String(72 * amount));
   if (glint) {
     glint.setAttribute('transform', 'translate(0 ' + (72 * amount) + ')');
-    if (motion.matches || amount < lastAmount || amount === 1) glintAnimation?.cancel();
+    if (motion.matches || amount < lastAmount || target === 1) glintAnimation?.cancel();
     else if (lastAmount > 0 && Math.floor(amount * 6) > Math.floor(lastAmount * 6) && glint.animate) {
       glintAnimation?.cancel();
       glintAnimation = glint.animate([{opacity: 0}, {opacity: .65, offset: .25}, {opacity: 0}], {duration: 650});
     }
   }
   lastAmount = amount;
+  if (amount !== target) scheduleProgress();
 };
 const scheduleProgress = () => {
   if (!scheduled) { scheduled = true; window.requestAnimationFrame(renderProgress); }

@@ -58,13 +58,14 @@ const schema={
   <meta name="referrer" content="strict-origin-when-cross-origin"/>
   <meta name="viewport" content="width=device-width,initial-scale=1"/>
   <!-- Pages yanit basliklarini degistiremedigi icin istemci tarafinda CSP. frame-ancestors / HSTS icin HTTP basligi gerekir. -->
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"/>
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self' https://www.googletagmanager.com https://static.cloudflareinsights.com; script-src-attr 'none'; style-src 'self'; style-src-attr 'none'; img-src 'self'; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://region1.google-analytics.com; frame-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'; upgrade-insecure-requests"/>
   <title>{title}</title>
   <meta name="description" content={description}/>
   <link rel="canonical" href={canonical}/>
-  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png"/>
-  <link rel="shortcut icon" href="/favicon.ico"/>
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png"/>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=lokma2"/>
+  <link rel="icon" type="image/png" sizes="96x96" href="/favicon.png?v=lokma2"/>
+  <link rel="shortcut icon" href="/favicon.ico?v=lokma2"/>
+  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png?v=lokma2"/>
   <meta name="robots" content={noindex?"noindex,follow":"index,follow,max-image-preview:large"}/>
   <meta property="og:site_name" content="Hanifi Usta · Meşhur İzmir Lokmacısı"/>
   <meta property="og:title" content={title}/>

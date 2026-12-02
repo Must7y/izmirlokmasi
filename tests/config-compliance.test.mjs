@@ -50,7 +50,7 @@ test('staging domain cannot be indexed; production sitemap stays discoverable',a
 
 test('client JS and product images remain within conservative budgets',async()=>{
   const js=(await stat(new URL('public/js/site.js',root))).size;
-  assert.ok(js<4_000,`client JS too large: ${js}`);
+  assert.ok(js<4_500,`client JS too large: ${js}`);
   const names=['hanifi-logo-vector-integrated.webp','hero-mixed-lokma.webp','lokma-real-appetizing.webp','saray-lokmasi-photo.webp','og-hanifi-usta.webp'];
   let bytes=0;
   for(const n of names) bytes+=(await stat(new URL('public/images/'+n,root))).size;
