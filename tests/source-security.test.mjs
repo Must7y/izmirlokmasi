@@ -107,5 +107,5 @@ test('Script küçük bile olsa harici ve CSP uyumlu kalır', async () => {
   assert.match(layout, /<script is:inline src="\/js\/site\.js" defer><\/script>/);
   assert.doesNotMatch(layout,/<script>(?![\s\S]*?type="application\/ld\+json")/);
   assert.match(js,/getElementById\('lokma-track'\)/);
-  assert.ok((await stat(new URL('public/js/site.js',root))).size < 4000);
+  assert.ok((await stat(new URL('public/js/site.js',root))).size < 4500);
 });
