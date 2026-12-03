@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import {readFile, stat} from 'node:fs/promises';
 import {inspectPage, inspectSitemap, inspectRobots} from '../scripts/seo-checks.mjs';
 import {execFileSync} from 'node:child_process';
+import {indexNowKey} from '../src/data/discovery.mjs';
 
 const html = await readFile(new URL('../dist/hayir-lokmasi/index.html', import.meta.url), 'utf8');
 const xml = await readFile(new URL('../dist/sitemap.xml', import.meta.url), 'utf8');
@@ -93,6 +94,19 @@ test('Sitemap declarations require an exact production URL and allow normal comm
     assert.ok(inspectRobots('Sitemap: '+url).errors.length);
   }
   assert.ok(inspectRobots('Sitemap: https://izmirlokmasi.com/sitemap.xml\nDisallow: /').errors.includes('Production crawling blocked'));
+});
+
+test('discovery files are emitted with the public ownership token and real canonical destinations',async()=>{
+  assert.equal((await readFile(new URL(`../dist/${indexNowKey}.txt`,import.meta.url),'utf8')).trim(),indexNowKey);
+  const llms=await readFile(new URL('../dist/llms.txt',import.meta.url),'utf8');
+  assert.match(llms,/^# İzmir Lokmacısı Hanifi Usta/);
+  assert.match(llms,/sabit paket fiyatı veya çevrimiçi rezervasyon yoktur/);
+  for (const [,target] of llms.matchAll(/\]\((https:\/\/[^)]+)\)/g)) {
+    const url=new URL(target);assert.equal(url.origin,'https://izmirlokmasi.com');
+    const page=await readFile(new URL('../dist'+url.pathname+'index.html',import.meta.url),'utf8');
+    assert.ok(page.includes(`href="${target}"`));
+  }
+  assert.deepEqual(inspectRobots(await readFile(new URL('../dist/robots.txt',import.meta.url),'utf8')).errors,[]);
 });
 
 test('Production CLI verifies the revision, headers and redirect chain against an offline build',()=>{

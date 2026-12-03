@@ -14,6 +14,14 @@ Kalite ve canlı kontrol iş akışları pazartesi çalışır. CodeQL ayrı gü
 
 Ayrıntılı rapor dosyaları Actions yapıtı olarak yüklenmez. Açık depodaki teknik CI günlükleri ve önceki commitler herkese açık kalabilir; bu düzenleme geçmişi silmez. Gereken yayın yapıtı yalnız dist içeriğini taşır.
 
+## Arama motorlarına değişiklik bildirimi
+
+Yayın doğrulandıktan sonra `scripts/indexnow.mjs --submit`, son committe değişen herkese açık sayfaları IndexNow'a bildirir. Ortak tasarım veya istemci dosyası değişirse bunları kullanan sayfalar bildirilir; yalnız bakım belgesi, robots.txt, gizlilik veya 404 değişikliği bildirim üretmez. Komutu `--submit` olmadan çalıştırmak ağ isteği yapmadan seçilen adresleri gösterir. Anahtar dosyası bilerek herkese açıktır; hesap parolası veya API erişim belirteci değildir.
+
+IndexNow yanıtı bildirimin alındığını gösterir; indekslenme veya sıralama sözü vermez. Google bu protokolü kullanmaz. `llms.txt` işletme ve hizmet sayfaları için kısa bir içerik rehberidir; Google sıralama faktörü olarak sunulmaz. robots.txt arama erişimi tercihleri güvenlik duvarını atlatmaz ve bot kimliğini doğrulamaz.
+
+Kaynaklar: [IndexNow](https://www.indexnow.org/documentation), [Yandex site haritası](https://yandex.com/support/webmaster/en/controlling-robot/sitemap), [Google AI görünürlüğü](https://developers.google.com/search/docs/fundamentals/ai-optimization-guide).
+
 `http-response-headers.json` başlıkları düzenlenebilen altyapı için hazırlıktır. Dosyanın varlığı canlı HTTP başlıklarının etkin olduğunu göstermez. GitHub Pages _headers uygulamaz.
 
 ## Cloudflare kontrolü ve uygulanacak başlıklar
