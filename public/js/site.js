@@ -17,6 +17,7 @@ const progress = document.querySelector('[data-scroll-progress]');
 if (progress) {
 let scheduled = false, lastAmount = 0, glintAnimation;
 const glint = document.querySelector('[data-scroll-glint]');
+const colour = document.querySelector('[data-scroll-colour]');
 const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
 const renderProgress = () => {
   scheduled = false;
@@ -25,6 +26,10 @@ const renderProgress = () => {
   const amount = motion.matches || Math.abs(target-lastAmount)<.001 ? target : lastAmount+(target-lastAmount)*.2;
   progress.setAttribute('y', '0');
   progress.setAttribute('height', String(72 * amount));
+  if (colour) {
+    colour.setAttribute('opacity', amount === 0 ? '0' : '1');
+    colour.setAttribute('mask', amount === 1 ? 'none' : 'url(#lokma-reveal)');
+  }
   if (glint) {
     glint.setAttribute('transform', 'translate(0 ' + (72 * amount) + ')');
     if (motion.matches || amount < lastAmount || target === 1) glintAnimation?.cancel();
@@ -43,6 +48,10 @@ window.addEventListener('scroll', scheduleProgress, { passive: true });
 window.addEventListener('resize', scheduleProgress, { passive: true });
 window.addEventListener('pageshow', scheduleProgress);
 window.addEventListener('load', scheduleProgress);
+motion.addEventListener?.('change', () => {
+  glintAnimation?.cancel();
+  scheduleProgress();
+});
 renderProgress();
 }
 const footer = document.querySelector('footer');
