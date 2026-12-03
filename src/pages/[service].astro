@@ -25,6 +25,7 @@ const photoAlt=service.slug==='saray-lokmasi'?'Şerbetli yuvarlak saray lokması
       <section id="hazirlik" class="service-preparation" aria-labelledby="preparation-title"><div class="preparation-heading"><p class="eyebrow">{preparation.label}</p><h2 id="preparation-title">{preparation.title}</h2><p>{preparation.introduction}</p></div><ol>{preparation.notes.map(([title,text],i)=><li><span class="preparation-number" aria-hidden="true">0{i+1}</span><div><h3>{title}</h3><p>{text}</p></div></li>)}</ol></section>
       <div class="service-next"><span>Teklifleri aynı kapsamla karşılaştırın.</span><a href="/lokma-siparisi-rehberi/#teklif-karsilastirma">Miktar, ulaşım ve servis için kontrol listesi <ArrowIcon/></a></div>
       <section id="sorular" class="service-questions"><h2>{service.name} hakkında sorular</h2>{details.questions.map(([question,answer])=><details><summary>{question}<span aria-hidden="true">+</span></summary><p>{answer}</p></details>)}</section>
+      {service.slug==='hayir-lokmasi' && <p><a class="text-link" href="/lokma-siparisi-rehberi/#hayir-yazisi">Hayır lokması duyurusuna ne yazılır? Örnek metinler <ArrowIcon/></a></p>}
       <div class="related"><a href="/iletisim/">Lokma dökümü için iletişim <ArrowIcon/></a>{services.filter(s=>s.slug!==service.slug).map(s=><a href={'/'+s.slug+'/'}>{s.name} <ArrowIcon/></a>)}</div>
     </section>
   </main>
