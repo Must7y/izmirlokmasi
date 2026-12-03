@@ -67,3 +67,20 @@ test('syrup glint follows the colour boundary, stops on upward scroll and respec
  reduce=true;scroll(800);assert.equal(animations.length,1);
  reduce=false;scroll(1600);assert.equal(animations.length,1);
 });
+
+test('colour endpoints are complete and a live motion preference change settles the reveal',()=>{
+ const handlers=new Map(),frames=[],attributes={};let reduce=false,change;
+ const progress={setAttribute(){}};
+ const colour={setAttribute:(name,value)=>{attributes[name]=value;}};
+ const document={documentElement:{scrollHeight:2400},querySelector:s=>s==='[data-scroll-progress]'?progress:s==='[data-scroll-colour]'?colour:null,querySelectorAll:()=>[],getElementById:()=>null};
+ const preference={get matches(){return reduce;},addEventListener:(name,fn)=>{if(name==='change')change=fn;}};
+ const window={innerHeight:800,scrollY:0,matchMedia:()=>preference,addEventListener:(name,fn)=>handlers.set(name,fn),requestAnimationFrame:fn=>frames.push(fn)};
+ vm.runInNewContext(source,{document,window});
+ assert.equal(attributes.opacity,'0');
+ window.scrollY=1600;handlers.get('scroll')();frames.shift()();
+ assert.equal(attributes.mask,'url(#lokma-reveal)');
+ reduce=true;change();let budget=100;while(frames.length&&budget--)frames.shift()();
+ assert.ok(budget>0);assert.equal(attributes.mask,'none');assert.equal(attributes.opacity,'1');
+ window.scrollY=0;handlers.get('scroll')();frames.shift()();
+ assert.equal(attributes.opacity,'0');assert.equal(attributes.mask,'url(#lokma-reveal)');
+});

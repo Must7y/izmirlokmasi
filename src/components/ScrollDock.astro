@@ -14,7 +14,7 @@ const {whatsapp=defaultWhatsapp}=Astro.props;
       </defs>
       <g mask="url(#lokma-cutout)">
         <image href="/images/lokma-real-appetizing.webp" x="-98" y="-22" width="256" height="192" filter="url(#lokma-silver)"/>
-        <image href="/images/lokma-real-appetizing.webp" x="-98" y="-22" width="256" height="192" mask="url(#lokma-reveal)"/>
+        <image data-scroll-colour href="/images/lokma-real-appetizing.webp" x="-98" y="-22" width="256" height="192" mask="url(#lokma-reveal)" opacity="0"/>
         <g mask="url(#lokma-reveal)"><ellipse class="lokma-glint" data-scroll-glint cx="36" cy="-1" rx="34" ry="5" fill="url(#lokma-syrup)"/></g>
       </g>
     </svg>
