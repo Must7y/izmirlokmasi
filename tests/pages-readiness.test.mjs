@@ -12,7 +12,7 @@ test('GitHub Pages en azindan meta CSP ile tarayiciya kisit uygular', async()=>{
 });
 test('yorum, form, hesap veya veri tabani giris noktasi bulunmaz', async()=>{
   const files=await readdir(new URL('src/pages/', root));
-  assert.equal(files.filter(f=>/\.ts$/.test(f)).sort().join(','), 'robots.txt.ts,sitemap.xml.ts');
+  assert.equal(files.filter(f=>/\.ts$/.test(f)).sort().join(','), 'llms.txt.ts,robots.txt.ts,sitemap.xml.ts');
   const pages=await Promise.all(['src/pages/index.astro','src/pages/gizlilik.astro','src/pages/iletisim.astro','src/pages/[service].astro'].map(read));
   assert.doesNotMatch(pages.join('\n'), /<form\b|<textarea\b|<input\b|<iframe\b|disqus|utterances|giscus/i);
 });

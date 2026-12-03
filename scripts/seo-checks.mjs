@@ -1,5 +1,6 @@
 // Bounded checks for our generated static HTML, not a general-purpose HTML parser.
 import {siteOrigin,contentRoutes} from '../src/data/routes.mjs';
+import {searchCrawlers} from '../src/data/discovery.mjs';
 export const origin = siteOrigin;
 export const serviceRoutes = contentRoutes.filter(route=>route.service).map(route=>route.path.replaceAll('/',''));
 export const indexableRoutes = contentRoutes.filter(route=>route.indexable).map(route=>route.path);
@@ -34,7 +35,7 @@ export function inspectRobots(text) {
   groups.push(group);
   const renderPaths = [...indexableRoutes, '/_astro/site.css', '/js/site.js', '/js/analytics.js',
     '/images/lokma-real-appetizing.webp', '/images/saray-lokmasi-photo.webp', '/images/hero-mixed-lokma.webp'];
-  for (const agent of ['googlebot', 'googlebot-image', 'bingbot']) {
+  for (const agent of searchCrawlers.map(name => name.toLowerCase())) {
     const candidates = groups.map(g => ({...g, specificity: Math.max(-1,
       ...g.agents.map(a => a === '*' ? 0 : a && agent.includes(a) ? a.length : -1))}));
     const specificity = Math.max(-1, ...candidates.map(g => g.specificity));

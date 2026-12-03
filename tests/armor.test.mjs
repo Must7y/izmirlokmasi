@@ -66,7 +66,7 @@ test('deployment has no backend, routes do not allow uploads or user-provided co
  assert.doesNotMatch(cfg,/allowedHosts|adapter:|output:\s*'server'/);
  const files=await readdir(new URL('src/pages/',base));
  assert.ok(files.includes('404.astro'));
- assert.equal(files.filter(n=>/\.ts$/.test(n)).sort().join(','),'robots.txt.ts,sitemap.xml.ts');
+ assert.equal(files.filter(n=>/\.ts$/.test(n)).sort().join(','),'llms.txt.ts,robots.txt.ts,sitemap.xml.ts');
 });
 
 test('public assets and developer files are isolated: no upload endpoint or source maps',async()=>{

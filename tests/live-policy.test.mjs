@@ -4,6 +4,8 @@ import {fetchSite, validatedSiteURL, responseIndexingGaps, redirectChecks} from 
 import {baselineSecurityHeaderGaps} from '../scripts/security-headers.mjs';
 import {inspectRobots} from '../scripts/seo-checks.mjs';
 import {buildHeaderRule} from '../scripts/cloudflare-rules.mjs';
+import {changedURLs, notify} from '../scripts/indexnow.mjs';
+import {searchCrawlers, indexNowKey} from '../src/data/discovery.mjs';
 
 test('redirects cannot cause off-site, plaintext, credential-bearing or private-host requests', async()=>{
   for (const destination of ['https://invalid.example/', 'http://izmirlokmasi.com/',
@@ -87,4 +89,41 @@ test('redirect inventory includes both legacy hosts and canonical slash targets'
   assert.ok(redirectChecks.some(([from,to])=>from==='https://www.izmirlokmasi.com/default.aspx' && to==='https://izmirlokmasi.com/'));
   assert.ok(redirectChecks.some(([from,to])=>from==='https://izmirlokmasi.com/hayir-lokmasi' && to==='https://izmirlokmasi.com/hayir-lokmasi/'));
   assert.ok(redirectChecks.every(([from,to])=>validatedSiteURL(from) && validatedSiteURL(to)));
+});
+
+test('search discovery checks include Yandex and other search crawlers; training stays separate',()=>{
+  for (const agent of searchCrawlers) {
+    const denied=`User-agent: ${agent}\nDisallow: /\n`;
+    const base='User-agent: *\nAllow: /\nSitemap: https://izmirlokmasi.com/sitemap.xml\n';
+    assert.ok(inspectRobots(denied+base).errors.includes('Production crawling blocked'),agent);
+    assert.deepEqual(inspectRobots(denied+base+`User-agent: ${agent}\nAllow: /\n`).errors,[],agent);
+  }
+  assert.deepEqual(inspectRobots('User-agent: GoogleOther\nDisallow: /\nUser-agent: GPTBot\nDisallow: /\nSitemap: https://izmirlokmasi.com/sitemap.xml').errors,[]);
+});
+
+test('IndexNow notifies only changed indexable pages and omits policy and tooling changes',()=>{
+  assert.deepEqual(changedURLs(['src/pages/hayir-lokmasi.astro']),['https://izmirlokmasi.com/hayir-lokmasi/']);
+  assert.equal(changedURLs(['src/pages/[service].astro']).length,4);
+  assert.equal(changedURLs(['src/styles/site.css','public/js/site.js']).length,7);
+  assert.deepEqual(changedURLs(['operations/README.md','src/pages/gizlilik.astro','src/pages/404.astro',`public/${indexNowKey}.txt`]),[]);
+});
+
+test('IndexNow refuses arbitrary destinations and handles accepted versus pending submissions',async()=>{
+  let requests=0;
+  const fetcher=async(endpoint,options)=>{
+    requests++;
+    assert.equal(endpoint,'https://api.indexnow.org/indexnow');
+    assert.equal(options.redirect,'error');
+    const body=JSON.parse(options.body);
+    assert.equal(body.host,'izmirlokmasi.com');
+    assert.equal(body.key,indexNowKey);
+    assert.equal(body.keyLocation,`https://izmirlokmasi.com/${indexNowKey}.txt`);
+    assert.deepEqual(body.urlList,['https://izmirlokmasi.com/']);
+    return new Response(null,{status:202});
+  };
+  await assert.rejects(notify(['https://invalid.example/'],fetcher),/canonical public/);
+  await assert.rejects(notify(['https://izmirlokmasi.com/gizlilik/'],fetcher),/canonical public/);
+  assert.deepEqual(await notify([],fetcher),{submitted:0});assert.equal(requests,0);
+  assert.deepEqual(await notify(['https://izmirlokmasi.com/','https://izmirlokmasi.com/'],fetcher),{submitted:1,status:202});
+  await assert.rejects(notify(['https://izmirlokmasi.com/'],async()=>new Response(null,{status:403})),/HTTP 403/);
 });
