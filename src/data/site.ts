@@ -7,16 +7,16 @@ export const whatsapp=whatsappForService();
 export const services=[
 {slug:'izmir-lokmasi',name:'İzmir lokması',tag:'Bildiğiniz halka lokma',body:'Ortası delik halka lokma, şerbetiyle buluşup ikrama hazır olur. Hayır, mevlit ve özel günlerde tercih edebilirsiniz. Hazırlık ve servis koşullarını organizasyon yerine göre birlikte netleştiriyoruz.'},
 {slug:'saray-lokmasi',name:'Saray lokması',tag:'Küçük, yuvarlak lokmalar',body:'Saray lokması küçük ve yuvarlak hazırlanır. Halka lokmaya alternatif arayanlar için. Kişi sayısı, tarih ve adres bilgisiyle organizasyonunuza uygun ikramı planlayabiliriz.'},
-{slug:'hayir-lokmasi',name:'Hayır lokması',tag:'Paylaşmak için bir araya',body:'Hayır lokması dağıtmak için tarihi, dağıtım yerini ve yaklaşık kişi sayısını paylaşın. Yerinde döküm için alanın uygunluğunu ve ikrama başlama saatini birlikte netleştirelim.'},
+{slug:'hayir-lokmasi',name:'Hayır lokması',tag:'Paylaşmak için bir araya',body:'İstanbul’da hayır lokması için yerinde İzmir lokması ve saray lokması döküyoruz. Lokma dağıtımı planınız için tarihi, konumu ve yaklaşık kişi sayısını iletin; hazırlık alanını ve ikram saatini birlikte netleştirelim.'},
 {slug:'mevlit-lokmasi',name:'Mevlit lokması',tag:'Misafirlerinize lokma ikramı',body:'Mevlit sonrası lokma ikramı için programın tahmini bitiş saatini ve misafir sayısını paylaşın. İzmir lokması veya saray lokması tercihinize göre servis saatini ve teklifi birlikte netleştirelim.'}
 ];
 
 // Sayfa metni ve metadata ayrı tutulur; fiyat/kapasite gibi doğrulanmamış vaatler eklenmez.
 export const serviceDetails = {
   'izmir-lokmasi': {
-    title: 'İstanbul’da İzmir Lokması Siparişi',
+    title: 'İstanbul İzmir Lokması · Halka Lokma Siparişi',
     heading: 'İstanbul’da İzmir lokması dökümü',
-    description: 'İstanbul’da İzmir lokması siparişi ve yerinde halka lokma dökümü için Hanifi Usta ile görüşün. Tarih, konum ve kişi sayısını paylaşarak teklif alın.',
+    description: 'İstanbul’da halka İzmir lokması siparişi ve yerinde döküm. Hayır veya mevlit için halka lokmayı inceleyin; tarih, ilçe ve kişi sayısıyla teklif alın.',
     orderTitle: 'İstanbul’da İzmir lokması siparişi',
     orderText: 'İzmir lokması, tatlının halka biçimini anlatır. İstanbul’da halka lokma siparişi vermek için organizasyon tarihini, adresini ve yaklaşık kişi sayısını paylaşın. Hayır veya mevlit için lokma döktürmek istediğinizde ikram saatini de belirtin. Konuma göre hazırlık alanını ve hizmet uygunluğunu birlikte değerlendirelim.',
     planningTitle: 'Halka lokma ikramı nasıl planlanır?',
@@ -29,9 +29,9 @@ export const serviceDetails = {
     ],
   },
   'saray-lokmasi': {
-    title: 'İstanbul Saray Lokması Siparişi ve İkramı',
-    heading: 'Saray lokması siparişi',
-    description: 'İstanbul ve çevre illerde saray lokması siparişi için Hanifi Usta ile görüşün. Hayır, mevlit ve özel günlerde yuvarlak lokma ikramı için teklif alın.',
+    title: 'Saray Lokması Siparişi · İstanbul’da Yuvarlak Lokma',
+    heading: 'İstanbul’da saray lokması siparişi',
+    description: 'Küçük, yuvarlak saray lokması: İstanbul’da hayır, mevlit ve özel günler için yerinde döküm. Ürünü inceleyin, organizasyonunuz için güncel teklif alın.',
     orderTitle: 'Yuvarlak lokma siparişi verirken',
     orderText: 'Saray lokması siparişi, halka yerine küçük ve yuvarlak lokma ikram etmek isteyenler içindir. İstanbul ve çevre illerdeki organizasyonunuz için lokma türünü, tarihi, adresi ve tahmini misafir sayısını mesajınıza ekleyin. Aynı etkinlikte farklı lokma çeşitleri düşünüyorsanız tercihlerinizi teklif aşamasında konuşalım.',
     planningTitle: 'Saray lokmasını ne zaman tercih edebilirsiniz?',
@@ -43,9 +43,9 @@ export const serviceDetails = {
     ],
   },
   'hayir-lokmasi': {
-    title: 'İstanbul Hayır Lokması Döktürme ve Sipariş',
-    heading: 'İstanbul’da hayır lokması döktürme',
-    description: 'İstanbul’da hayır lokması döktürme ve lokma dağıtımı için tarih, konum ve kişi sayısını paylaşın. Hanifi Usta’dan yerinde lokma dökümü için teklif alın.',
+    title: 'İstanbul Hayır Lokması · Yerinde Döküm ve Dağıtım',
+    heading: 'İstanbul’da hayır lokması ve lokma dağıtımı',
+    description: 'İstanbul’da hayır lokması siparişi: yerinde halka veya yuvarlak lokma dökümü. Dağıtım planını inceleyin; tarih, ilçe ve kişi sayısıyla teklif alın.',
     orderTitle: 'Hayır lokması siparişi ve dağıtım planı',
     orderText: 'Hayır için lokma döktürmek istediğinizde dağıtım yerini ve saatini belirleyerek başlayın. İstanbul’da hayır lokması siparişi verirken konumu, tarihi, kişi sayısını ve halka ya da yuvarlak lokma tercihinizi iletin. Lokma dağıtımının yapılacağı alandaki erişimi ve hazırlık koşullarını önceden görüşelim; yerle ilgili izin gerekip gerekmediğini organizasyon öncesinde netleştirin.',
     planningTitle: 'Hayır lokması dağıtımı için neler gerekir?',
@@ -57,9 +57,9 @@ export const serviceDetails = {
     ],
   },
   'mevlit-lokmasi': {
-    title: 'İstanbul Mevlit Lokması Siparişi ve Dökümü',
+    title: 'Mevlit Lokması · İstanbul’da Yerinde Lokma Dökümü',
     heading: 'Mevlit için lokma ikramı',
-    description: 'İstanbul ve çevre illerde mevlit lokması siparişi verin. Mevlüt sonrası lokma ikramı için tarih, konum ve misafir sayısıyla Hanifi Usta’dan teklif alın.',
+    description: 'İstanbul’da mevlit sonrası lokma ikramı için halka İzmir lokması veya saray lokması seçin. Programınıza göre yerinde döküm ve servis planını görüşün.',
     orderTitle: 'Mevlüt için lokma siparişi',
     orderText: 'Mevlit programında ikramın ne zaman başlayacağı, sipariş planının bir parçasıdır. Programın tahmini bitiş saatiyle birlikte adresi ve misafir sayısını paylaşın. İstanbul’da mevlit için lokma döktürmek istediğinizde halka İzmir lokması veya saray lokması tercihinizi belirtin; servis ayrıntılarını programınıza göre görüşelim.',
     planningTitle: 'Mevlit sonrası ikram saati nasıl planlanır?',

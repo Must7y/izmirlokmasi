@@ -123,7 +123,7 @@ test('Business service links in the schema resolve to the emitted canonical serv
   const organization=schema['@graph'].find(node=>node['@type']==='Organization');
   assert.equal(organization.areaServed,'İstanbul ve çevre iller');
   const website=schema['@graph'].find(node=>node['@type']==='WebSite');
-  assert.equal(website.hasPart.length,6);
+  assert.equal(website.hasPart.length,7);
   for(const part of website.hasPart){
     const url=new URL(part.url);
     const page=await readFile(new URL('../dist'+url.pathname+'index.html',import.meta.url),'utf8');

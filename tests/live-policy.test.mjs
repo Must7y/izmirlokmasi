@@ -104,7 +104,8 @@ test('search discovery checks include Yandex and other search crawlers; training
 test('IndexNow notifies only changed indexable pages and omits policy and tooling changes',()=>{
   assert.deepEqual(changedURLs(['src/pages/hayir-lokmasi.astro']),['https://izmirlokmasi.com/hayir-lokmasi/']);
   assert.equal(changedURLs(['src/pages/[service].astro']).length,4);
-  assert.equal(changedURLs(['src/styles/site.css','public/js/site.js']).length,7);
+  assert.equal(changedURLs(['src/styles/site.css','public/js/site.js']).length,8);
+  assert.deepEqual(changedURLs(['src/pages/lokma-doktururken-ne-yazilir.astro']),['https://izmirlokmasi.com/lokma-doktururken-ne-yazilir/']);
   assert.deepEqual(changedURLs(['operations/README.md','src/pages/gizlilik.astro','src/pages/404.astro',`public/${indexNowKey}.txt`]),[]);
 });
 
