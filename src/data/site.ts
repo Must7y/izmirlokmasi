@@ -4,114 +4,200 @@ export function whatsappForService(serviceName?: string, guestCount?: 500 | 1000
   return `https://wa.me/905306902501?text=${encodeURIComponent(message)}`;
 }
 export const whatsapp=whatsappForService();
-export const services=[
-{slug:'izmir-lokmasi',name:'İzmir lokması',tag:'Bildiğiniz halka lokma',body:'Ortası delik halka lokma, şerbetiyle buluşup ikrama hazır olur. Hayır, mevlit ve özel günlerde tercih edebilirsiniz. Hazırlık ve servis koşullarını organizasyon yerine göre birlikte netleştiriyoruz.'},
-{slug:'saray-lokmasi',name:'Saray lokması',tag:'Küçük, yuvarlak lokmalar',body:'Saray lokması küçük ve yuvarlak hazırlanır. Halka lokmaya alternatif arayanlar için. Kişi sayısı, tarih ve adres bilgisiyle organizasyonunuza uygun ikramı planlayabiliriz.'},
-{slug:'hayir-lokmasi',name:'Hayır lokması',tag:'Paylaşmak için bir araya',body:'İstanbul’da hayır lokması için yerinde İzmir lokması ve saray lokması döküyoruz. Lokma dağıtımı planınız için tarihi, konumu ve yaklaşık kişi sayısını iletin; hazırlık alanını ve ikram saatini birlikte netleştirelim.'},
-{slug:'mevlit-lokmasi',name:'Mevlit lokması',tag:'Misafirlerinize lokma ikramı',body:'Mevlit sonrası lokma ikramı için programın tahmini bitiş saatini ve misafir sayısını paylaşın. İzmir lokması veya saray lokması tercihinize göre servis saatini ve teklifi birlikte netleştirelim.'}
+export const services = [
+  {
+    "slug": "izmir-lokmasi",
+    "name": "İzmir lokması",
+    "tag": "Şerbetli halka lokma",
+    "body": "Ortası açık halka biçimiyle İzmir lokması. Hanifi Usta, hayır, mevlit ve özel günler için İstanbul ve çevre illerde yerinde lokma dökümü yapar."
+  },
+  {
+    "slug": "saray-lokmasi",
+    "name": "Saray lokması",
+    "tag": "Hayırda ve mevlit sonrasında",
+    "body": "Küçük, yuvarlak ve şerbetli lokma. İstanbul ve çevre illerde hayır dağıtımı, mevlit ve davetler için yerinde döküm yapıyoruz."
+  },
+  {
+    "slug": "hayir-lokmasi",
+    "name": "Hayır lokması",
+    "tag": "Bir yakınınızın hayrına",
+    "body": "Bir yakınınızı anmak veya hayır için lokma dağıtmak istediğinizde, İstanbul ve çevre illerde yerinde döküm yapıyoruz. Halka İzmir lokması ya da yuvarlak saray lokmasını seçebilirsiniz."
+  },
+  {
+    "slug": "mevlit-lokmasi",
+    "name": "Mevlit lokması",
+    "tag": "Programın ardından lokma ikramı",
+    "body": "Mevlit sonrasında misafirlerinize halka İzmir lokması veya yuvarlak saray lokması ikram edebilirsiniz. Yerinde dökümün hazırlık ve servis saatini programın akışına göre belirliyoruz."
+  }
 ];
 
-// Sayfa metni ve metadata ayrı tutulur; fiyat/kapasite gibi doğrulanmamış vaatler eklenmez.
 export const serviceDetails = {
-  'izmir-lokmasi': {
-    title: 'İstanbul İzmir Lokması · Halka Lokma Siparişi',
-    heading: 'İstanbul’da İzmir lokması dökümü',
-    description: 'İstanbul’da halka İzmir lokması siparişi ve yerinde döküm. Hayır veya mevlit için halka lokmayı inceleyin; tarih, ilçe ve kişi sayısıyla teklif alın.',
-    orderTitle: 'İstanbul’da İzmir lokması siparişi',
-    orderText: 'İzmir lokması, tatlının halka biçimini anlatır. İstanbul’da halka lokma siparişi vermek için organizasyon tarihini, adresini ve yaklaşık kişi sayısını paylaşın. Hayır veya mevlit için lokma döktürmek istediğinizde ikram saatini de belirtin. Konuma göre hazırlık alanını ve hizmet uygunluğunu birlikte değerlendirelim.',
-    planningTitle: 'Halka lokma ikramı nasıl planlanır?',
-    planning: 'İzmir lokması ortası delik halka biçimindedir. İkram için bu biçimi tercih ediyorsanız mesajınızda halka lokma istediğinizi belirtin. Tarih, konum, yaklaşık kişi sayısı ve ikrama başlamak istediğiniz saat üzerinden hazırlık ve servis koşullarını birlikte konuşalım.',
-    questions: [
-      ['İzmir lokması ile saray lokması aynı mı?', 'İzmir lokması halka, saray lokması küçük ve yuvarlak biçimindedir. Hangi lokmayı istediğinizi teklif alırken belirtebilirsiniz.'],
-      ['Lokma döktürme fiyatını nasıl öğrenebilirim?', 'Tarih, organizasyon adresi, kişi sayısı ve lokma tercihinizi iletin. Güncel teklif, hazırlık ve servis koşulları görüşüldükten sonra netleşir.'],
-      ['300 veya 500 kişilik lokma fiyatını nasıl öğrenebilirim?', 'Planladığınız kişi sayısını, tarihi ve İstanbul’daki organizasyon konumunu iletin. İkram miktarını, servis kapsamını ve o gün için uygunluğu birlikte teyit ederek güncel teklif isteyin.'],
-      ['Lokma siparişi internetten kesinleşiyor mu?', 'Sitedeki bağlantı WhatsApp görüşmesini açar. Mesaj göndermek siparişin kesinleştiği anlamına gelmez; müsaitlik, teklif ve servis planını Hanifi Usta ile teyit edin.'],
-    ],
+  "izmir-lokmasi": {
+    "title": "İstanbul’da İzmir Lokması · Yerinde Halka Lokma Dökümü",
+    "heading": "İstanbul’da İzmir lokması dökümü",
+    "description": "Hayır, mevlit ve davetler için İstanbul’da yerinde halka lokma dökümü. İzmir lokmasının biçimini, ikram seçeneklerini ve sipariş ayrıntılarını inceleyin.",
+    "orderTitle": "Halka lokmayı tanıyın",
+    "orderText": "İzmir lokması, ortası açık halka biçimindeki şerbetli lokmadır. Saray lokmasının küçük, yuvarlak biçiminden bu yönüyle ayrılır. Hayır veya mevlit, lokmanın çeşidini belirlemez; her iki programda da halka lokma seçilebilir. Hanifi Usta, İstanbul ve çevre illerdeki organizasyonlar için yerinde İzmir lokması dökümü sunar.",
+    "questions": [
+      [
+        "İzmir lokması ile saray lokmasının farkı nedir?",
+        "İzmir lokması ortası açık halkadır; saray lokması küçük ve yuvarlaktır. İki çeşidin porsiyonundaki adet sayısını aynı kabul etmeyin. Teklifte lokmanın çeşidiyle birlikte porsiyonun nasıl hesaplandığını da belirtmek gerekir."
+      ],
+      [
+        "500 kişilik İzmir lokması siparişi, 500 adet lokma mı demektir?",
+        "Kişi sayısı, lokma adedi ve servis edilecek porsiyon sayısı ayrı bilgilerdir. 500 kişilik teklif isterken kişi başına düşünülen ikramı ve toplam miktarı da sorun. Böylece siparişin hangi miktar üzerinden fiyatlandırıldığını görebilirsiniz."
+      ],
+      [
+        "Halka lokma için nasıl teklif alabilirim?",
+        "Organizasyon tarihini, ilçe ve konumu, yaklaşık kişi sayısını ve ikrama başlama saatini WhatsApp’tan yazabilirsiniz. Mesajınızda halka İzmir lokması istediğinizi belirtin; fiyat ve müsaitliği bu bilgiler üzerinden değerlendirelim."
+      ]
+    ]
   },
-  'saray-lokmasi': {
-    title: 'Saray Lokması Siparişi · İstanbul’da Yuvarlak Lokma',
-    heading: 'İstanbul’da saray lokması siparişi',
-    description: 'Küçük, yuvarlak saray lokması: İstanbul’da hayır, mevlit ve özel günler için yerinde döküm. Ürünü inceleyin, organizasyonunuz için güncel teklif alın.',
-    orderTitle: 'Yuvarlak lokma siparişi verirken',
-    orderText: 'Saray lokması siparişi, halka yerine küçük ve yuvarlak lokma ikram etmek isteyenler içindir. İstanbul ve çevre illerdeki organizasyonunuz için lokma türünü, tarihi, adresi ve tahmini misafir sayısını mesajınıza ekleyin. Aynı etkinlikte farklı lokma çeşitleri düşünüyorsanız tercihlerinizi teklif aşamasında konuşalım.',
-    planningTitle: 'Saray lokmasını ne zaman tercih edebilirsiniz?',
-    planning: 'Halka yerine küçük ve yuvarlak lokma ikram etmek istediğinizde saray lokmasını seçebilirsiniz. Hayır, mevlit veya özel gün programınız için tercih ettiğiniz lokma türünü, tarihi ve misafir sayısını belirtin. Hazırlık alanını ve servis saatini organizasyon yerine göre birlikte değerlendirelim.',
-    questions: [
-      ['Saray lokmasının şekli nasıldır?', 'Saray lokması küçük ve yuvarlak hazırlanır. Ortası delik halka biçimini istiyorsanız İzmir lokması sayfasını inceleyebilirsiniz.'],
-      ['Saray lokması fiyatları nasıl belirlenir?', 'Organizasyon tarihini, adresini, yaklaşık kişi sayısını ve saray lokması istediğinizi yazın. Güncel teklif ile müsaitliği birlikte netleştirelim.'],
-      ['Hayır veya mevlit için saray lokması seçebilir miyim?', 'Yuvarlak lokma tercih ediyorsanız teklif isterken saray lokması istediğinizi belirtin. İkram ve servis koşullarını organizasyonunuza göre görüşelim.'],
-    ],
+  "saray-lokmasi": {
+    "title": "İstanbul Saray Lokması · Yuvarlak Lokma Siparişi",
+    "heading": "Saray lokması siparişi",
+    "description": "İstanbul’da hayır ve mevlit ikramı için küçük, yuvarlak saray lokması. Ürün farkını, porsiyon hesabını ve yerinde döküm için sipariş ayrıntılarını inceleyin.",
+    "orderTitle": "Saray lokması hangi lokmadır?",
+    "orderText": "Bu sayfada anlatılan saray lokması, küçük ve yuvarlak hazırlanan şerbetli lokmadır. Halka İzmir lokmasından farklı bir görünüme sahiptir. Siparişte kullanılan ürün adıyla fotoğraftaki biçimin örtüşmesi, özellikle ilk kez lokma döktürenler için önemlidir. Yuvarlak lokma istiyorsanız bu tercihi siparişe ekleyin.",
+    "questions": [
+      [
+        "Saray lokması halka biçiminde mi hazırlanır?",
+        "Hayır. Saray lokması küçük ve yuvarlaktır. Ortası açık halka biçimi için İzmir lokmasını seçebilirsiniz. Ürün fotoğrafları iki biçimi karşılaştırmanıza yardımcı olur."
+      ],
+      [
+        "Yuvarlak lokmada porsiyon nasıl hesaplanır?",
+        "Teklifin kişi, tabak veya toplam adet üzerinden hazırlanıp hazırlanmadığına bakın. Yuvarlak lokmanın bir porsiyonundaki miktarı, halka lokmanın adet sayısıyla eşitlemeyin; servis edilecek miktar siparişte açıkça yer almalı."
+      ],
+      [
+        "Hayır veya mevlit için saray lokması döktürebilir miyim?",
+        "Evet. Hayır ve mevlit ikramlarında yuvarlak saray lokması tercih edebilirsiniz. İstanbul ve çevre illerde yerinde döküm için organizasyonun tarihini ve konumunu yazarak müsaitlik sorabilirsiniz."
+      ]
+    ]
   },
-  'hayir-lokmasi': {
-    title: 'İstanbul Hayır Lokması · Yerinde Döküm ve Dağıtım',
-    heading: 'İstanbul’da hayır lokması ve lokma dağıtımı',
-    description: 'İstanbul’da hayır lokması siparişi: yerinde halka veya yuvarlak lokma dökümü. Dağıtım planını inceleyin; tarih, ilçe ve kişi sayısıyla teklif alın.',
-    orderTitle: 'Hayır lokması siparişi ve dağıtım planı',
-    orderText: 'Hayır için lokma döktürmek istediğinizde dağıtım yerini ve saatini belirleyerek başlayın. İstanbul’da hayır lokması siparişi verirken konumu, tarihi, kişi sayısını ve halka ya da yuvarlak lokma tercihinizi iletin. Lokma dağıtımının yapılacağı alandaki erişimi ve hazırlık koşullarını önceden görüşelim; yerle ilgili izin gerekip gerekmediğini organizasyon öncesinde netleştirin.',
-    planningTitle: 'Hayır lokması dağıtımı için neler gerekir?',
-    planning: 'Hayır lokması dağıtımında önce tarihi, dağıtım yerini ve yaklaşık kişi sayısını belirleyin. Halka İzmir lokması veya yuvarlak saray lokması tercihinizi iletin. İkrama başlama saatini ve yerinde hazırlık için alanın uygunluğunu birlikte değerlendirelim.',
-    questions: [
-      ['Hayır lokması için hangi lokma seçilebilir?', 'Halka İzmir lokması veya küçük, yuvarlak saray lokmasını tercih edebilirsiniz. Seçiminizi teklif isterken belirtin.'],
-      ['Hayır lokması döktürme fiyatları neye göre değişir?', 'Kişi sayısı, tarih, konum ve hazırlık koşulları teklifin belirlenmesinde kullanılır. Sitede sabit bir fiyat listesi yerine organizasyonunuza göre güncel teklif verilir.'],
-      ['Lokma hayrı için ne zaman iletişime geçmeliyim?', 'Tarih ve dağıtım yeri belli olduğunda müsaitliği sorun. Kesin servis saatini ve siparişin onaylandığını doğrudan görüşmede teyit edin.'],
-    ],
+  "hayir-lokmasi": {
+    "title": "İstanbul Hayır Lokması · Yerinde Lokma Dökümü",
+    "heading": "İstanbul’da hayır lokması dağıtımı",
+    "description": "Bir yakınınızın hayrına İstanbul’da lokma döktürmek için Hanifi Usta. Halka veya yuvarlak lokma, dağıtım yeri ve ikram miktarı hakkında bilgi alın.",
+    "orderTitle": "Lokma hayrında önce dağıtım biçimini belirleyin",
+    "orderText": "Bir mevlidin ardından belirli bir misafir grubuna ikram etmekle, sokaktan geçenlere lokma dağıtmak aynı planı gerektirmez. İlkinde katılımı davetli sayısıyla tahmin edebilirsiniz; ikincisinde dağıtım noktası ve saati de miktarı etkiler. İstanbul’da hayır lokması döktürürken önce kime, nerede ve hangi saat aralığında ikram edeceğinizi belirleyin.",
+    "questions": [
+      [
+        "Hayır lokması halka mı, yuvarlak mı olur?",
+        "İki biçim de seçilebilir. Halka İzmir lokması ve yuvarlak saray lokması, ürünün çeşidini anlatır. Hayır lokması ise ikramın hangi amaçla yapıldığını belirtir."
+      ],
+      [
+        "Davetli sayısı belli değilse nasıl miktar belirlenir?",
+        "Dağıtımın açık bir noktada mı yoksa belirli bir topluluğa mı yapılacağını ve düşündüğünüz ikram süresini belirtin. Tahmini katılım ile hazırlanacak porsiyon sayısını ayrı konuşmak, belirsiz bir kişi sayısı üzerinden sipariş vermekten daha açıklayıcıdır."
+      ],
+      [
+        "Hayır lokması fiyatını hangi bilgilerle sorabilirim?",
+        "Tarih, ilçe ve dağıtım noktası, yaklaşık miktar ve lokma çeşidi yeterli bir başlangıçtır. Son teklifte ulaşım, yerinde döküm, servis süresi ve servis malzemelerinin kapsamı da yer almalı."
+      ],
+      [
+        "Lokma hayrı duyurusuna ne yazabilirim?",
+        "Kısa bir anma yazısında kişinin adı ve ikramın kimin hayrına yapıldığı belirtilebilir. Davet mesajına ayrıca tarih, saat ve dağıtım noktası eklenir. Farklı durumlar için lokma yazısı örneklerini aşağıdaki bağlantıda bulabilirsiniz."
+      ]
+    ]
   },
-  'mevlit-lokmasi': {
-    title: 'Mevlit Lokması · İstanbul’da Yerinde Lokma Dökümü',
-    heading: 'Mevlit için lokma ikramı',
-    description: 'İstanbul’da mevlit sonrası lokma ikramı için halka İzmir lokması veya saray lokması seçin. Programınıza göre yerinde döküm ve servis planını görüşün.',
-    orderTitle: 'Mevlüt için lokma siparişi',
-    orderText: 'Mevlit programında ikramın ne zaman başlayacağı, sipariş planının bir parçasıdır. Programın tahmini bitiş saatiyle birlikte adresi ve misafir sayısını paylaşın. İstanbul’da mevlit için lokma döktürmek istediğinizde halka İzmir lokması veya saray lokması tercihinizi belirtin; servis ayrıntılarını programınıza göre görüşelim.',
-    planningTitle: 'Mevlit sonrası ikram saati nasıl planlanır?',
-    planning: 'Mevlit için lokma siparişi verirken programın tahmini bitiş saatini belirtin. Organizasyon adresi ve misafir sayısıyla birlikte bu bilgi, hazırlık ve ikram saatini görüşmemizi sağlar. Halka İzmir lokması veya yuvarlak saray lokması tercihinizi mesajınıza ekleyin.',
-    questions: [
-      ['Mevlit için ne zaman iletişime geçmeliyim?', 'Tarih ve konum belli olduğunda müsaitliği sorabilirsiniz. Siparişin kesinleşmesini ve servis ayrıntılarını doğrudan Hanifi Usta ile görüşün.'],
-      ['Programın saati henüz kesin değilse ne yazmalıyım?', 'Planladığınız tarihi, konumu, kişi sayısını ve tahmini bitiş saatini paylaşın. Kesinleşmeyen saat bilgisini de mesajınızda belirtin.'],
-      ['Mevlit lokması döktürme fiyatını nasıl öğrenebilirim?', 'Misafir sayısı, tarih, adres ve lokma türünü ileterek güncel teklif isteyin. Program bitiş saatini de paylaşmanız servis planını görüşmemize yardımcı olur.'],
-    ],
-  },
+  "mevlit-lokmasi": {
+    "title": "İstanbul Mevlit Lokması · Program Sonrası İkram",
+    "heading": "Mevlit sonrasında lokma ikramı",
+    "description": "İstanbul ve çevre illerde mevlit sonrası yerinde lokma dökümü. Misafir sayısı, programın bitişi ve servis noktasına göre ikramınızı planlayın.",
+    "orderTitle": "İkram saati, mevlidin akışına uymalı",
+    "orderText": "Mevlitte lokma ikramının başlangıcını, programın tahmini bitişi belirler. Misafirlerin aynı anda çıkmasıyla farklı saatlerde gelmesi, servis düzenini değiştirir. Sipariş konuşulurken hazırlığa geliş saati, ilk ikram ve servisin bitişi ayrı ayrı ele alınmalı; program henüz kesinleşmediyse tahmini saat bilgisiyle başlanabilir.",
+    "questions": [
+      [
+        "Mevlit için hangi lokmayı seçebilirim?",
+        "Halka İzmir lokması veya küçük, yuvarlak saray lokmasını seçebilirsiniz. Mevlit olması tek bir lokma çeşidi gerektirmez; tercih ettiğiniz biçimi siparişte belirtin."
+      ],
+      [
+        "Programın bitiş saati değişirse ne olur?",
+        "Saatin henüz kesinleşmediğini ilk görüşmede söyleyin. Servis saatindeki değişikliğin ne zamana kadar bildirilebileceğini ve gün içindeki iletişim kişisini sipariş öncesinde belirleyin."
+      ],
+      [
+        "Mevlit başka yerde, ikram başka yerde yapılabilir mi?",
+        "Programın yapıldığı yerle lokmanın hazırlanacağı veya servis edileceği nokta farklıysa iki konumu da iletin. Araç erişimi ve hazırlık düzeni, ikramın yapılacağı alan üzerinden değerlendirilir."
+      ]
+    ]
+  }
 };
 
-// Hazırlık önerileri hizmet vaadi veya kesin paket kapsamı değildir.
+// Hazırlık notları; paket kapsamı veya kapasite vaadi değildir.
 export const servicePreparation = {
-  'izmir-lokmasi': {
-    label: 'HALKA LOKMA',
-    title: 'Halka lokmayı seçtiyseniz',
-    introduction: 'İzmir lokması ürünün adıdır; ikramın İzmir’de yapılacağı anlamına gelmez. İstanbul’daki organizasyonunuz için halka biçimini seçip hazırlık yerini ve servis saatini birlikte planlayabilirsiniz.',
-    notes: [
-      ['Lokmanın biçimi', 'Halka İzmir lokması mı, küçük yuvarlak saray lokması mı istediğinizi belirtin. Hayır veya mevlit olması bu tercihi kendiliğinden belirlemez.'],
-      ['Yerinde döküm alanı', 'Adrese araçla erişimi, hazırlığa ayrılabilecek alanı ve servis noktasını tarif edin. Alanın uygunluğu görüşmede netleşsin.'],
-      ['İkram miktarı', 'Kişi sayısıyla birlikte porsiyonu ve toplam ikram miktarını sorun. Aynı kişi sayısıyla verilen tekliflerin kapsamı farklı olabilir.'],
-    ],
+  "izmir-lokmasi": {
+    "label": "HALKA LOKMA İKRAMI",
+    "title": "Siparişte biçim, porsiyon ve yer",
+    "introduction": "Halka lokma tercihi belli olduktan sonra miktarı ve yerinde hazırlığın yapılacağı noktayı belirleyebilirsiniz. Üç ayrıntı, teklifin doğru ürün ve miktar için hazırlanmasını sağlar.",
+    "notes": [
+      [
+        "Ürünün adı",
+        "Halka biçimini istiyorsanız siparişe İzmir lokması yazın. Hayır lokması veya mevlit lokması demek, tek başına ürünün biçimini anlatmaz."
+      ],
+      [
+        "Porsiyonun karşılığı",
+        "Davetli sayısının yanında toplam tabak veya porsiyon sayısını da belirtin. Aynı kişi sayısı, farklı porsiyon hesaplarıyla farklı miktarlara karşılık gelebilir."
+      ],
+      [
+        "Hazırlık ve servis noktası",
+        "Lokmanın hazırlanacağı yerle misafirlere sunulacağı nokta arasındaki mesafeyi tarif edin. Araç erişimi ve ayrılabilecek alan, yerinde döküm düzeninin değerlendirilmesini sağlar."
+      ]
+    ]
   },
-  'saray-lokmasi': {
-    label: 'YUVARLAK LOKMA',
-    title: 'Yuvarlak lokma ikramının ayrıntıları',
-    introduction: 'Saray lokmasını halka lokmadan ayıran biçimidir. Hayır veya mevlit programında yuvarlak lokma istediğinizi açıkça belirtmeniz, teklifin doğru ürün üzerinden hazırlanmasını sağlar.',
-    notes: [
-      ['Ürün tercihi', 'Teklif isterken saray lokması ya da yuvarlak lokma yazın. Halka lokma görseli üzerinden sipariş verdiyseniz ürün tercihini ayrıca teyit edin.'],
-      ['Porsiyon ve sunum', 'Kişi başına ikram miktarını ve servis malzemelerinin kapsamını konuşun. Yuvarlak lokmanın adet sayısını halka lokmayla aynı varsaymayın.'],
-      ['Programla uyum', 'Misafirlerin aynı anda mı, farklı saatlerde mi geleceğini belirtin. Hazırlık ve servis zamanını bu bilgiyle birlikte görüşün.'],
-    ],
+  "saray-lokmasi": {
+    "label": "YUVARLAK LOKMA İKRAMI",
+    "title": "Görseldeki üründen servis miktarına",
+    "introduction": "Lokma çeşidini adının yanında biçimiyle de tanımlamak, ürün karışıklığını önler. Ardından porsiyonun ve sunumun nasıl olacağını belirleyebilirsiniz.",
+    "notes": [
+      [
+        "Yuvarlak biçim",
+        "Saray lokmasını küçük, yuvarlak lokma olarak tarif edin. Örnek aldığınız bir fotoğraf varsa ürün tercihinizi o görselle birlikte iletebilirsiniz."
+      ],
+      [
+        "Adet ve porsiyon",
+        "Kaç kişiye ikram edileceğinin yanında, bir porsiyonda ne kadar lokma bulunacağını da sorun. Böylece fiyatın toplam kaç porsiyona karşılık geldiğini görebilirsiniz."
+      ],
+      [
+        "İkramın düzeni",
+        "Misafirlerin bir arada bulunduğu bir davetle zamana yayılan açık dağıtımın servis düzeni farklıdır. Teklif isterken ikramın nasıl yapılacağını anlatın."
+      ]
+    ]
   },
-  'hayir-lokmasi': {
-    label: 'HAYIR İKRAMI',
-    title: 'Lokma dağıtımından önce yer ve akışı düşünün',
-    introduction: 'Davetli bir gruba ikram ile gelip geçenlere lokma dağıtımı farklı hazırlık ister. Hayır lokmasının yapılacağı yeri, tahmini katılımı ve dağıtıma başlama saatini birlikte konuşalım.',
-    notes: [
-      ['Dağıtım noktası', 'Adresin yanında ikramın yapılacağı noktayı da belirtin: bina önü, site içi veya başka bir organizasyon alanı. Kullanım koşullarını mekân yetkilisiyle önceden görüşün.'],
-      ['Katılım tahmini', 'Davetli sayısı belli değilse tahmini miktarı paylaşın. İkram miktarını ve dağıtımın hangi kapsamda yapılacağını teklif aşamasında netleştirin.'],
-      ['Erişim ve akış', 'Hazırlık noktasıyla dağıtım sırasının giriş çıkışları kapatmamasını planlayın. Yer veya hava koşulları değişirse alternatif düzeni önceden konuşun.'],
-    ],
+  "hayir-lokmasi": {
+    "label": "DAĞITIM PLANI",
+    "title": "Dağıtım noktası, katılım ve zaman",
+    "introduction": "Hayır lokmasında miktarı tek başına bir sayı olarak düşünmeyin. Kime ikram edeceğiniz, nerede duracağınız ve servisin ne kadar süreceği birbiriyle bağlantılıdır.",
+    "notes": [
+      [
+        "Davetli grup mu, açık dağıtım mı?",
+        "Mevlit çıkışı misafirlere ikramda davetli sayısı yol gösterir. Gelip geçenlere dağıtımda ise yer ve saat bilgisiyle birlikte tahmini porsiyon sayısını ele almak gerekir."
+      ],
+      [
+        "Adresin içindeki nokta",
+        "Bina önü, site içi veya başka bir etkinlik alanı için yalnızca sokak adresini vermeyin. Hazırlık ve ikramın tam olarak nerede yapılacağını, alanın kullanım koşullarını da belirtin."
+      ],
+      [
+        "Servisin başlangıcı ve süresi",
+        "İlk ikramın başlayacağı saatle dağıtımın ne kadar sürmesini istediğinizi ayrı yazın. Namaz veya başka bir program çıkışına denk gelecekse bu bilgiyi de ekleyin."
+      ]
+    ]
   },
-  'mevlit-lokmasi': {
-    label: 'MEVLİT SONRASI',
-    title: 'İkram saatini programınıza göre planlayın',
-    introduction: 'Mevlit lokmasında misafir sayısının yanında programın akışı da önemlidir. Hazırlığa geliş saati ile ikrama başlama saatini ayrı ayrı görüşmek son dakika belirsizliğini azaltır.',
-    notes: [
-      ['Tahmini bitiş saati', 'Programın beklenen bitişini ve saatin kesin olup olmadığını belirtin. Değişiklik olursa kiminle iletişim kurulacağını önceden netleştirin.'],
-      ['İkramın yapılacağı yer', 'Mevlidin yapıldığı alanla lokmanın hazırlanacağı yer farklı olabilir. Adresi, servis noktasını ve araç erişimini birlikte tarif edin.'],
-      ['Misafirlerin gelişi', 'Misafirler toplu çıkacaksa bunu; ikram farklı saatlerde sürecekse tahmini akışı söyleyin. Lokma türünü ve servis kapsamını aynı görüşmede teyit edin.'],
-    ],
-  },
+  "mevlit-lokmasi": {
+    "label": "PROGRAM VE SERVİS",
+    "title": "Misafir çıkışına göre hazırlık",
+    "introduction": "Mevlit siparişinde herkesin aynı programdan söz ettiğinden emin olun: adres, tahmini bitiş, ikram noktası ve gün içindeki iletişim kişisi tek bir planda buluşmalı.",
+    "notes": [
+      [
+        "Programın bitişi",
+        "Hazırlığa geliş ile ikrama başlama aynı saat değildir. Mevlidin tahmini bitişini belirtin; lokma hazırlığı ve servis için ayrı saatler belirleyin."
+      ],
+      [
+        "Misafirlerin hareketi",
+        "Misafirlerin birlikte mi çıkacağını, yoksa ikramın farklı saatlerde mi süreceğini anlatın. Servis noktasını kapı ve geçişlerle birlikte değerlendirin."
+      ],
+      [
+        "Gün içindeki iletişim",
+        "Saat değişikliği veya yer tarifi için ulaşılacak kişiyi belirleyin. Organizasyonu uzaktan planlıyorsanız alanda bulunacak kişinin bilgileri de sipariş görüşmesinde yer alsın."
+      ]
+    ]
+  }
 };
