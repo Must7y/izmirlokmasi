@@ -7,6 +7,7 @@ export const contentRoutes = [
   {path:'/hayir-lokmasi/',label:'Hayır lokması',kind:'WebPage',service:true,indexable:true},
   {path:'/mevlit-lokmasi/',label:'Mevlit lokması',kind:'WebPage',service:true,indexable:true},
   {path:'/lokma-siparisi-rehberi/',label:'Sipariş rehberi',kind:'WebPage',article:true,indexable:true},
+  {path:'/lokma-doktururken-ne-yazilir/',label:'Lokma yazısı örnekleri',kind:'WebPage',article:true,indexable:true},
   {path:'/iletisim/',label:'İletişim',kind:'ContactPage',indexable:true},
   {path:'/gizlilik/',label:'Gizlilik',kind:'WebPage',indexable:false},
 ];

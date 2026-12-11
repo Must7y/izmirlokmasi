@@ -6,7 +6,7 @@ import SocialIcon from '../components/SocialIcon.astro';
 import SiteMenu from '../components/SiteMenu.astro';
 import ScrollDock from '../components/ScrollDock.astro';
 import {contentRoutes,routeFor} from '../data/routes.mjs';
-const {title='İstanbul Lokma Siparişi ve İzmir Lokması | Hanifi Usta',description='İstanbul ve çevre illerde lokma siparişi, hayır lokması döktürme ve mevlit ikramı için Hanifi Usta ile görüşün. İzmir veya saray lokması için teklif alın.',noindex=false,service}=Astro.props;
+const {title='İstanbul’da Lokmacı · Yerinde İzmir Lokması | Hanifi Usta',description='İstanbul’da hayır, mevlit ve özel günler için yerinde lokma dökümü. Halka İzmir lokması ve yuvarlak saray lokması seçeneklerini inceleyin, teklif alın.',noindex=false,service}=Astro.props;
 const whatsapp=service?whatsappForService(service.name):defaultWhatsapp;
 const canonical=new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const route = routeFor(canonical.pathname);
