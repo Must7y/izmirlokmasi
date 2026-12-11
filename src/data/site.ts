@@ -14,8 +14,8 @@ export const services = [
   {
     "slug": "saray-lokmasi",
     "name": "Saray lokması",
-    "tag": "Küçük, yuvarlak, şerbetli",
-    "body": "Saray lokması, halka yerine küçük ve yuvarlak lokma tercih edenler için. Hayır dağıtımında, mevlit sonrasında veya davet sofranızda ikram edebilirsiniz."
+    "tag": "Hayırda ve mevlit sonrasında",
+    "body": "Küçük, yuvarlak ve şerbetli lokma. İstanbul ve çevre illerde hayır dağıtımı, mevlit ve davetler için yerinde döküm yapıyoruz."
   },
   {
     "slug": "hayir-lokmasi",
@@ -55,7 +55,7 @@ export const serviceDetails = {
   },
   "saray-lokmasi": {
     "title": "İstanbul Saray Lokması · Yuvarlak Lokma Siparişi",
-    "heading": "Küçük, yuvarlak saray lokması",
+    "heading": "Saray lokması siparişi",
     "description": "İstanbul’da hayır ve mevlit ikramı için küçük, yuvarlak saray lokması. Ürün farkını, porsiyon hesabını ve yerinde döküm için sipariş ayrıntılarını inceleyin.",
     "orderTitle": "Saray lokması hangi lokmadır?",
     "orderText": "Bu sayfada anlatılan saray lokması, küçük ve yuvarlak hazırlanan şerbetli lokmadır. Halka İzmir lokmasından farklı bir görünüme sahiptir. Siparişte kullanılan ürün adıyla fotoğraftaki biçimin örtüşmesi, özellikle ilk kez lokma döktürenler için önemlidir. Yuvarlak lokma istiyorsanız bu tercihi siparişe ekleyin.",
