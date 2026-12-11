@@ -20,7 +20,7 @@
     "verify:release": "node scripts/release-integrity.mjs --verify"
   },
   "dependencies": {
-    "astro": "7.4.12"
+    "astro": "7.4.14"
   },
   "overrides": {
     "css-what": "8.1.0"
