@@ -6,7 +6,7 @@ import SocialIcon from '../components/SocialIcon.astro';
 import SiteMenu from '../components/SiteMenu.astro';
 import ScrollDock from '../components/ScrollDock.astro';
 import {contentRoutes,routeFor} from '../data/routes.mjs';
-const {title='İstanbul’da Lokmacı · Yerinde İzmir Lokması | Hanifi Usta',description='İstanbul’da hayır, mevlit ve özel günler için yerinde lokma dökümü. Halka İzmir lokması ve yuvarlak saray lokması seçeneklerini inceleyin, teklif alın.',noindex=false,service}=Astro.props;
+const {title='İstanbul’da Lokma Dökümü ve İzmir Lokması | Hanifi Usta',description='Hanifi Usta’dan İstanbul ve çevre illerde yerinde İzmir lokması ve saray lokması dökümü. Hayır dağıtımı ve mevlit sonrası ikram için hizmet ayrıntıları.',noindex=false,service}=Astro.props;
 const whatsapp=service?whatsappForService(service.name):defaultWhatsapp;
 const canonical=new URL(Astro.url.pathname.replace(/\/?$/, '/'), Astro.site);
 const route = routeFor(canonical.pathname);
@@ -86,7 +86,7 @@ const schema={
 </head>
 <body id="sayfa-basi">
 <a class="skip" href="#main">İçeriğe geç</a>
-<div class="top-note"><span>HAYIR • MEVLİT • ÖZEL GÜN LOKMASI</span><a href={whatsapp} target="_top" aria-label="Tarihinizi birlikte planlayalım: WhatsApp üzerinden bilgi alın">Tarihinizi birlikte planlayalım <ArrowIcon/></a></div>
+<div class="top-note"><span>HAYIR • MEVLİT • ÖZEL GÜN LOKMASI</span><a href={whatsapp} target="_top" aria-label="Lokma dökümü için WhatsApp üzerinden bilgi alın">Hanifi Usta’ya ulaşın <ArrowIcon/></a></div>
 <header class="header">
   <a class="brand" href="/">
     <img src="/images/hanifi-logo-vector-integrated.webp" width="72" height="72" alt=""/>
@@ -95,7 +95,7 @@ const schema={
   <SiteMenu/>
 </header>
 <slot/>
-<footer class="footer footer-minimal"><div class="footer-identity"><a class="footer-word" href="/">Hanifi Usta</a><span>Lokmanın en güzel yanı, paylaşılması.</span></div><div class="footer-meta"><span>© {new Date().getFullYear()} Hanifi Usta</span><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik ve görsel bilgileri</a>
+<footer class="footer footer-minimal"><div class="footer-identity"><a class="footer-word" href="/">Hanifi Usta</a><span>İstanbul ve çevre illerde yerinde lokma dökümü.</span></div><div class="footer-meta"><span>© {new Date().getFullYear()} Hanifi Usta</span><a href="/iletisim/">İletişim</a><a href="/gizlilik/">Gizlilik ve görsel bilgileri</a>
   {socialProfiles.map(profile => <a class="social-link" href={profile.url}><SocialIcon name={profile.name}/>{profile.name}</a>)}
   <a class="social-link" href={facebookShareUrl}><SocialIcon name="Facebook"/>Facebook</a></div><details class="analytics-preference"><summary>İstatistik tercihi</summary><p>Ziyaret edilen sayfaları ve iletişim bağlantısı tıklamalarını Google Analytics ile ölçmemize izin verebilirsiniz. İzin verene kadar Google Analytics yüklenmez. Tercihinizi buradan değiştirebilirsiniz. <a href="/gizlilik/#istatistik">Ayrıntılar</a></p><p id="analytics-status" role="status">Ziyaret istatistiği kapalı.</p><div class="analytics-actions"><button type="button" data-analytics-choice="granted" hidden>İzin ver</button><button type="button" data-analytics-choice="denied" hidden>Kapalı tut</button></div><noscript>JavaScript kapalı olduğundan istatistik toplanmaz.</noscript></details></footer>
 <ScrollDock whatsapp={whatsapp}/>

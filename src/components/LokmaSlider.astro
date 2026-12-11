@@ -2,13 +2,13 @@
 import ArrowIcon from './ArrowIcon.astro';
 // İki gerçek ürün için sıfır üçüncü taraf bağımlılıkla çalışan doğal kaydırma galerisi.
 const items = [
-  { name: 'İzmir lokması', sub: 'Halka halka, paylaşa paylaşa.', image: 'lokma-real-appetizing.webp', width: 1280, height: 960, path: 'izmir-lokmasi', description: 'İzmir’in bildiğiniz halka lokması. Hayırda, mevlitte ya da güzel bir haberi paylaşırken.' },
-  { name: 'Saray lokması', sub: 'Küçük bir lokmalık mutluluk.', image: 'saray-lokmasi-photo.webp', width: 1280, height: 960, path: 'saray-lokmasi', description: 'Yuvarlak formuyla saray lokması. İkramınızın ayrıntılarını birlikte konuşalım.' },
+  { name: 'İzmir lokması', sub: 'Şerbetli halka lokma.', image: 'lokma-real-appetizing.webp', width: 1280, height: 960, path: 'izmir-lokmasi', description: 'Ortası açık halka biçimi. Hayır dağıtımı, mevlit veya davet için yerinde İzmir lokması dökümü.' },
+  { name: 'Saray lokması', sub: 'Küçük ve yuvarlak.', image: 'saray-lokmasi-photo.webp', width: 1280, height: 960, path: 'saray-lokmasi', description: 'Halka yerine yuvarlak lokma tercih edenlere. Saray lokmasının porsiyon ve ikram ayrıntılarını inceleyin.' },
 ];
 ---
 <section class="tasting section" aria-label="Lokma çeşitleri">
   <div class="tasting-head">
-    <div><p class="eyebrow">İKİ ŞEKİL, AYNI GÜZEL VESİLE</p><h2>Sizin lokmanız<br/><em>hangisi?</em></h2></div>
+    <div><p class="eyebrow">LOKMA ÇEŞİTLERİ</p><h2>Halka mı,<br/><em>yuvarlak mı?</em></h2></div>
     <div class="slider-controls" aria-label="Galeri kontrolleri">
       <button class="lokma-prev" type="button" aria-label="Önceki lokma" aria-controls="lokma-track"><ArrowIcon direction="left"/></button>
       <button class="lokma-next" type="button" aria-label="Sonraki lokma" aria-controls="lokma-track"><ArrowIcon direction="right"/></button>
