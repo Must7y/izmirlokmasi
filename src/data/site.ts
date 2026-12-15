@@ -33,9 +33,9 @@ export const services = [
 
 export const serviceDetails = {
   "izmir-lokmasi": {
-    "title": "İstanbul’da İzmir Lokması · Yerinde Halka Lokma Dökümü",
-    "heading": "İstanbul’da İzmir lokması dökümü",
-    "description": "Hayır, mevlit ve davetler için İstanbul’da yerinde halka lokma dökümü. İzmir lokmasının biçimini, ikram seçeneklerini ve sipariş ayrıntılarını inceleyin.",
+    "title": "İstanbul’da İzmir Lokması Siparişi",
+    "heading": "İstanbul’da İzmir lokması siparişi",
+    "description": "Halka İzmir lokmasını İstanbul ve çevre illerde hayır, mevlit ve davetler için yerinde döküyoruz. Kişi sayısına göre fiyat alın.",
     "orderTitle": "Halka lokmayı tanıyın",
     "orderText": "İzmir lokması, ortası açık halka biçimindeki şerbetli lokmadır. Saray lokmasının küçük, yuvarlak biçiminden bu yönüyle ayrılır. Hayır veya mevlit, lokmanın çeşidini belirlemez; her iki programda da halka lokma seçilebilir. Hanifi Usta, İstanbul ve çevre illerdeki organizasyonlar için yerinde İzmir lokması dökümü sunar.",
     "questions": [
@@ -75,9 +75,9 @@ export const serviceDetails = {
     ]
   },
   "hayir-lokmasi": {
-    "title": "İstanbul Hayır Lokması · Yerinde Lokma Dökümü",
+    "title": "İstanbul’da Hayır Lokması Siparişi ve Dağıtımı",
     "heading": "İstanbul’da hayır lokması dağıtımı",
-    "description": "Bir yakınınızın hayrına İstanbul’da lokma döktürmek için Hanifi Usta. Halka veya yuvarlak lokma, dağıtım yeri ve ikram miktarı hakkında bilgi alın.",
+    "description": "Bir yakınınızın hayrına lokma dağıtmak için ilçe, tarih ve porsiyon sayısını Hanifi Usta’ya iletin. Yerinde lokma döktürme fiyatını öğrenin.",
     "orderTitle": "Lokma hayrında önce dağıtım biçimini belirleyin",
     "orderText": "Bir mevlidin ardından belirli bir misafir grubuna ikram etmekle, sokaktan geçenlere lokma dağıtmak aynı planı gerektirmez. İlkinde katılımı davetli sayısıyla tahmin edebilirsiniz; ikincisinde dağıtım noktası ve saati de miktarı etkiler. İstanbul’da hayır lokması döktürürken önce kime, nerede ve hangi saat aralığında ikram edeceğinizi belirleyin.",
     "questions": [
@@ -164,20 +164,20 @@ export const servicePreparation = {
   },
   "hayir-lokmasi": {
     "label": "DAĞITIM PLANI",
-    "title": "Dağıtım noktası, katılım ve zaman",
-    "introduction": "Hayır lokmasında miktarı tek başına bir sayı olarak düşünmeyin. Kime ikram edeceğiniz, nerede duracağınız ve servisin ne kadar süreceği birbiriyle bağlantılıdır.",
+    "title": "Cami çıkışında hayır lokması nasıl dağıtılır?",
+    "introduction": "Cuma namazından sonra lokma dağıtmak istiyorsanız giriş ve çıkışları kapatmayacak bir yer seçin. Cami yönetimiyle alanın uygunluğunu ve izin gerekip gerekmediğini önceden görüşün.",
     "notes": [
       [
-        "Davetli grup mu, açık dağıtım mı?",
-        "Mevlit çıkışı misafirlere ikramda davetli sayısı yol gösterir. Gelip geçenlere dağıtımda ise yer ve saat bilgisiyle birlikte tahmini porsiyon sayısını ele almak gerekir."
+        "Kaç porsiyon hazırlansın?",
+        "Cemaatin tamamının ikram alacağını varsaymak yerine kaç kişiye ulaşmak istediğinizi söyleyin. Örneğin 500 kişiye birer tabak vermeyi düşünüyorsanız siparişi 500 porsiyon olarak tarif edin."
       ],
       [
-        "Adresin içindeki nokta",
-        "Bina önü, site içi veya başka bir etkinlik alanı için yalnızca sokak adresini vermeyin. Hazırlık ve ikramın tam olarak nerede yapılacağını, alanın kullanım koşullarını da belirtin."
+        "Hangi kapıda buluşalım?",
+        "Caminin birden fazla çıkışı varsa kapının açıldığı sokağı da yazın. Haritada konum paylaşırken ikram için belirlediğiniz noktayı işaretleyin."
       ],
       [
         "Servisin başlangıcı ve süresi",
-        "İlk ikramın başlayacağı saatle dağıtımın ne kadar sürmesini istediğinizi ayrı yazın. Namaz veya başka bir program çıkışına denk gelecekse bu bilgiyi de ekleyin."
+        "İlk tabağı namaz biter bitmez vermek istiyorsanız bunu siparişte belirtin. Ekibin hazırlığa başlayacağı saati ayrıca konuşun. Davet mesajında ikram saatini ve buluşma noktasını yazın."
       ]
     ]
   },

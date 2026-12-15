@@ -12,8 +12,8 @@ import {whatsapp,services} from '../data/site';
   <section class="hero" aria-labelledby="hero-title">
     <div class="hero-copy">
       <p class="eyebrow"><span class="dot" aria-hidden="true"></span> İZMİR LOKMACISI HANİFİ USTA</p>
-      <h1 id="hero-title">İstanbul’da<br/><em>İzmir lokması</em><br/>dökümü.</h1>
-      <p class="hero-intro">Halka İzmir lokması, küçük ve yuvarlak saray lokması. İstanbul ve çevre illerde hayır dağıtımları, mevlitler ve davetler için lokmanızı organizasyonun yapılacağı yerde hazırlıyoruz.</p>
+      <h1 id="hero-title">İstanbul’da<br/><em>lokma</em><br/>dağıtımı.</h1>
+      <p class="hero-intro">İstanbul ve çevre illerde hayır lokmanızı dağıtım yerinde döküyoruz. Mevlit ve davetleriniz için halka İzmir lokması veya küçük, yuvarlak saray lokması hazırlıyoruz.</p>
       <div class="hero-actions"><a class="button" href={whatsapp} target="_top">Lokma dökümü için bize ulaşın <ArrowIcon/></a><a class="text-link" href="#lokmalar">Lokmaları keşfedin <ArrowIcon direction="down"/></a></div>
       <div class="hero-trust" aria-label="Hizmet özeti"><span>Yerinde döküm</span><span>İzmir & saray lokması</span><span>Hayır & mevlit</span></div>
     </div>
@@ -30,7 +30,7 @@ import {whatsapp,services} from '../data/site';
   </section>
   <LokmaSlider/>
   <section class="section occasions" id="hizmet">
-    <div class="occasion-top" data-reveal><Headline tagline="LOKMA İKRAMI" title="Hayırda, mevlitte, davetinizde."/><p>Bir yakınınızın hayrına dağıtım veya<br/>programın ardından misafirlere ikram.</p></div>
+    <div class="occasion-top" data-reveal><Headline tagline="LOKMA İKRAMI" title="Hayır ve mevlit için lokma döktürme"/><p>Cami çıkışında gelip geçenlere mi, mevlidin ardından misafirlerinize mi ikram edeceksiniz? Dağıtım yerini ve saatini buna göre planlayalım.</p></div>
     <div class="occasion-grid">
       {services.slice(2).map((s,i)=><a class="occasion" href={'/'+s.slug+'/'} data-reveal><span class="number">0{i+1} — İKRAM</span><span class="occasion-icon" aria-hidden="true"></span><h3>{s.name}</h3><p>{s.body}</p><span class="corner" aria-hidden="true"><ArrowIcon/></span></a>)}
       <a class="occasion" href="/iletisim/" data-reveal><span class="number">03 — İKRAM</span><span class="occasion-icon" aria-hidden="true"></span><h3>Özel günler</h3><p>Düğün, sünnet veya iş yeri açılışında lokma ikramı. Organizasyonun konumunu ve programını ileterek yerinde döküm için bilgi alabilirsiniz.</p><span class="corner" aria-hidden="true"><ArrowIcon/></span></a>
