@@ -62,7 +62,7 @@ test('Visible service content explains distinct needs and provides direct contac
 test('Guest-count links preserve the selected amount without creating an order',async()=>{
   const guide=await readFile(new URL('../dist/lokma-siparisi-rehberi/index.html',import.meta.url),'utf8');
   const messages=[...guide.matchAll(/href="(https:\/\/wa\.me\/[^" ]+)"/g)].map(([,href])=>new URL(href.replaceAll('&amp;','&')).searchParams.get('text'));
-  for(const count of [500,1000]) assert.ok(messages.some(text=>text.includes(`Yaklaşık kişi sayısı: ${count}\n`)));
+  for(const count of [250,300,500,1000]) assert.ok(messages.some(text=>text.includes(`Yaklaşık kişi sayısı: ${count}\n`)));
   assert.match(guide,/Bu seçim bir paket veya rezervasyon oluşturmaz/);
   assert.doesNotMatch(guide,/<form\b|<input\b|<textarea\b/);
 });
