@@ -1,4 +1,4 @@
-export function whatsappForService(serviceName?: string, guestCount?: 500 | 1000) {
+export function whatsappForService(serviceName?: string, guestCount?: 250 | 300 | 500 | 1000) {
   const subject = serviceName ? `${serviceName} için` : 'lokma hizmeti için';
   const message = `Merhaba Hanifi Usta, ${subject} bilgi ve teklif almak istiyorum.\nTarih:\nKonum (il/ilçe):\nYaklaşık kişi sayısı:${guestCount ? ' ' + guestCount : ''}\nİkrama başlama saati:`;
   return `https://wa.me/905306902501?text=${encodeURIComponent(message)}`;
