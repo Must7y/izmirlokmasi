@@ -21,7 +21,7 @@ npm run dev
 
 ## Mimari ve sınırlar
 
-İki lokma çeşidi, dört hizmet sayfası, iletişim ve gizlilik sayfası vardır. Bordo-krem tasarım ve mevcut temsili ürün görselleri korunur. Form, üyelik, ödeme ve veri tabanı yoktur. GA4 ziyaretçinin açık izniyle yüklenir; varsayılan kapalıdır, reklam sinyalleri kapalıdır. Galeri tek küçük yerel betikle çalışır; harici slider paketi kullanılmaz.
+İki lokma çeşidi, dört hizmet sayfası, iletişim ve gizlilik sayfası vardır. Bordo-krem tasarım ve mevcut temsili ürün görselleri korunur. Form, üyelik, ödeme ve veri tabanı yoktur. GA4, Google Etiket Yöneticisi (GTM-PVPDD7RP) üzerinden ziyaretçinin açık izniyle yüklenir; varsayılan kapalıdır, reklam sinyalleri kapalıdır. Galeri tek küçük yerel betikle çalışır; harici slider paketi kullanılmaz.
 
 - `src/data/site.ts`: hizmet metinleri ve ayrı sayfa açıklamaları.
 - `src/layouts/Layout.astro`: metadata, canonical, Organization/WebSite/WebPage/Service/BreadcrumbList.

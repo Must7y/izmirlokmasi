@@ -26,22 +26,28 @@ test('fresh, denied, expired and unavailable storage never load Google', () => {
 test('explicit consent loads one exact tag, strips query data and denies ads', () => {
   const b = browser(); b.handlers.granted(); b.handlers.granted();
   assert.equal(b.scripts.length, 1);
-  assert.equal(b.scripts[0].src, 'https://www.googletagmanager.com/gtag/js?id=G-REPV5VHRCZ');
+  assert.equal(b.scripts[0].src, 'https://www.googletagmanager.com/gtm.js?id=GTM-PVPDD7RP');
   const commands = b.window.dataLayer.map(args => Array.from(args));
   const consent = commands.find(args => args[0] === 'consent')[2];
   assert.equal(consent.ad_storage, 'denied'); assert.equal(consent.ad_user_data, 'denied'); assert.equal(consent.ad_personalization, 'denied');
-  const config = commands.find(args => args[0] === 'config')[2];
-  assert.equal(config.cookie_flags, 'SameSite=Lax;Secure'); assert.equal(config.page_referrer, 'https://example.com'); assert.equal(config.page_location, 'https://izmirlokmasi.com/hayir-lokmasi/');
-  assert.equal(config.allow_google_signals, false); assert.equal(config.allow_ad_personalization_signals, false);
+  assert.equal(consent.analytics_storage, 'granted');
+  assert.equal(b.window.dataLayer[1].safe_referrer, 'https://example.com');
+  assert.equal(b.window.dataLayer[2].event, 'gtm.js');
+  assert.doesNotMatch(JSON.stringify(b.window.dataLayer), /private|email=/);
+  assert.equal(commands.some(args => args[0] === 'config'), false);
 });
 test('contact events contain only channel; revocation disables events and clears cookies', () => {
   const b = browser(); b.handlers.granted();
   const click = href => b.handlers.click({target: {closest: () => ({getAttribute: () => href})}});
   click('https://wa.me/905306902501?text=Private%20message');
-  const event = Array.from(b.window.dataLayer.at(-1));
-  assert.equal(event[1], 'contact_click'); assert.equal(event[2].contact_method, 'whatsapp');
+  const event = b.window.dataLayer.at(-1);
+  assert.equal(event.event, 'hanifi_contact_click'); assert.equal(event.contact_method, 'whatsapp');
+  assert.equal(Object.keys(event).length, 2);
   assert.doesNotMatch(JSON.stringify(event), /905306|Private|message|text=/);
-  b.handlers.denied(); const length = b.window.dataLayer.length; click('tel:+905306902501');
+  click('tel:+905306902501'); assert.equal(b.window.dataLayer.at(-1).contact_method, 'phone');
+  click('mailto:private@example.com'); assert.equal(b.window.dataLayer.at(-1).contact_method, 'email');
+  const before = b.window.dataLayer.length; click('https://example.com'); assert.equal(b.window.dataLayer.length, before);
+  b.handlers.denied(); assert.equal(b.window.dataLayer.at(-1)[2].analytics_storage, 'denied'); const length = b.window.dataLayer.length; click('tel:+905306902501');
   assert.equal(b.window.dataLayer.length, length); assert.equal(b.window['ga-disable-G-REPV5VHRCZ'], true); assert.equal(b.reloaded(), 1);
   assert.ok(b.cookies.some(value => value.startsWith('_ga_REPV5VHRCZ=; Max-Age=0')));
 });
